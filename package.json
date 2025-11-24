@@ -1,0 +1,14 @@
+{
+  "name": "must-time-tracker",
+  "version": "1.0.0",
+  "description": "M.U.S.T. Mentoring Time Tracker Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "MoonPi Technologies",
+  "license": "ISC"
+}
