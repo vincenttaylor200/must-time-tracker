@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.U.S.T. Time Tracker</title>
+    <style>
+        /* M.U.S.T. Professional Design System */
+        /* Primary: Navy (#0A1F44) | Accent: Bright Green (#7ED321) | Background: White/Light */
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background: #F0F4F8; 
+            color: #0A1F44; 
+            min-height: 100vh; 
+            padding: 20px; 
+            line-height: 1.5;
+        }
+        
+        .container { max-width: 600px; margin: 0 auto; }
+        
+        /* Header - Navy background, professional feel */
+        .header { 
+            text-align: center; 
+            margin-bottom: 24px; 
+            padding: 28px 20px; 
+            background: linear-gradient(135deg, #0A1F44 0%, #152844 100%); 
+            border-radius: 16px; 
+            box-shadow: 0 4px 12px rgba(10, 31, 68, 0.15);
+        }
+        .header h1 { 
+            color: #FFFFFF; 
+            font-size: 26px; 
+            margin-bottom: 6px; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+        }
+        .header p { 
+            color: #7ED321; 
+            font-size: 14px; 
+            font-weight: 500;
+        }
+        
+        /* Cards - Clean white with subtle shadow */
+        .card { 
+            background: #FFFFFF; 
+            border-radius: 12px; 
+            padding: 24px; 
+            margin-bottom: 16px; 
+            box-shadow: 0 2px 8px rgba(10, 31, 68, 0.08);
+            border: 1px solid #E8EDF2;
+        }
+        
+        /* Form elements */
+        .form-group { margin-bottom: 18px; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 6px; 
+            color: #0A1F44; 
+            font-weight: 600; 
+            font-size: 14px;
+        }
+        
+        input, select, textarea { 
+            width: 100%; 
+            padding: 12px 14px; 
+            border: 1.5px solid #D1D9E6; 
+            border-radius: 8px; 
+            background: #FFFFFF; 
+            color: #0A1F44; 
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        input:focus, select:focus, textarea:focus { 
+            outline: none; 
+            border-color: #7ED321; 
+            box-shadow: 0 0 0 3px rgba(126, 211, 33, 0.15);
+        }
+        
+        textarea { min-height: 100px; resize: vertical; font-family: inherit; }
+        
+        /* Primary Button - Bright Green (pill style) */
+        button { 
+            width: 100%; 
+            padding: 14px 20px; 
+            background: linear-gradient(135deg, #7ED321 0%, #6BC01A 100%); 
+            color: #0A1F44; 
+            border: none; 
+            border-radius: 50px; 
+            font-size: 15px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(126, 211, 33, 0.3);
+        }
+        
+        button:hover { 
+            transform: translateY(-1px); 
+            box-shadow: 0 4px 16px rgba(126, 211, 33, 0.4);
+            background: linear-gradient(135deg, #8DE033 0%, #7ED321 100%);
+        }
+        
+        /* Secondary Button - Navy outline */
+        .btn-secondary { 
+            background: transparent; 
+            color: #0A1F44; 
+            border: 2px solid #0A1F44;
+            margin-top: 10px; 
+            box-shadow: none;
+        }
+        .btn-secondary:hover { 
+            background: #0A1F44; 
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(10, 31, 68, 0.2);
+        }
+        
+        /* Status Badge - Green pill */
+        .status-badge { 
+            display: inline-block; 
+            padding: 6px 14px; 
+            border-radius: 50px; 
+            font-size: 12px; 
+            font-weight: 600; 
+            margin-bottom: 12px; 
+        }
+        .status-online { 
+            background: rgba(126, 211, 33, 0.15); 
+            color: #5BA318; 
+            border: 1px solid rgba(126, 211, 33, 0.3); 
+        }
+        
+        /* Hours Display - Light blue/aqua accent background */
+        .hours-display { 
+            text-align: center; 
+            padding: 28px 20px; 
+            background: linear-gradient(135deg, #E8F4FD 0%, #D6EDF8 100%); 
+            border-radius: 12px; 
+            margin-bottom: 16px; 
+            border: 1px solid #B8DFF5;
+        }
+        .hours-display h2 { 
+            font-size: 52px; 
+            color: #0A1F44; 
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .hours-display p { 
+            color: #3D5A80; 
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Time Entry Cards */
+        .time-entry { 
+            background: #F8FAFC; 
+            padding: 14px 16px; 
+            border-radius: 10px; 
+            margin-bottom: 10px; 
+            border-left: 4px solid #7ED321;
+            border-top: 1px solid #E8EDF2;
+            border-right: 1px solid #E8EDF2;
+            border-bottom: 1px solid #E8EDF2;
+        }
+        .time-entry h4 { 
+            color: #0A1F44; 
+            margin-bottom: 6px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .time-entry p { 
+            color: #4A6282; 
+            font-size: 13px; 
+            margin: 3px 0; 
+        }
+        
+        /* Error & Success Messages */
+        .error { 
+            background: #FEF2F2; 
+            color: #B91C1C; 
+            padding: 12px 16px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            border: 1px solid #FECACA;
+            font-weight: 500;
+        }
+        .success { 
+            background: #F0FDF4; 
+            color: #166534; 
+            padding: 12px 16px; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            border: 1px solid #BBF7D0;
+            font-weight: 500;
+        }
+        
+        .loading { text-align: center; padding: 20px; color: #4A6282; }
+        
+        /* Timer Display */
+        .timer-display { 
+            text-align: center; 
+            padding: 28px 20px; 
+            background: linear-gradient(135deg, #E8F4FD 0%, #D6EDF8 100%); 
+            border-radius: 12px; 
+            margin: 16px 0;
+            border: 1px solid #B8DFF5;
+        }
+        .timer-display h3 { 
+            font-size: 40px; 
+            color: #0A1F44; 
+            margin-bottom: 8px; 
+            font-weight: 700;
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+        }
+        
+        .hidden { display: none; }
+        
+        select option { background: #FFFFFF; color: #0A1F44; }
+        
+        /* Card section headers */
+        .card h2, .card h3 {
+            color: #0A1F44;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>M.U.S.T. Time Tracker</h1>
+            <p>Mentoring Urban Students & Teens</p>
+        </div>
+        <div id="loginScreen" class="card">
+            <h2 style="margin-bottom: 20px; color: #0A1F44;">Mentor Login</h2>
+            <p style="color: #0A1F44; margin-bottom: 20px; text-align: center;">Select your name to access the time tracker</p>
+            <div id="loginError" class="error hidden"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="mentorNameSelect">Mentor Name</label>
+                    <select id="mentorNameSelect" required>
+                        <option value="">Loading mentors...</option>
+                    </select>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div id="appScreen" class="hidden">
+            <div class="card">
+                <span id="onlineStatus" class="status-badge status-online">● Online</span>
+                <p style="color: #4A6282; margin-top: 10px;">Welcome, <strong id="mentorName" style="color: #0A1F44;"></strong></p>
+                <button class="btn-secondary" onclick="logout()">Logout</button>
+            </div>
+            <div class="hours-display">
+                <h2 id="totalHours">0.00</h2>
+                <p>Hours This Pay Period</p>
+                <p style="font-size: 12px; margin-top: 5px;" id="payPeriodInfo">Loading...</p>
+            </div>
+            <div id="activeTimer" class="card hidden">
+                <h3 style="color: #0A1F44; margin-bottom: 15px;">Activity In Progress</h3>
+                <div class="timer-display">
+                    <h3 id="elapsedTime">00:00:00</h3>
+                    <p style="color: #4A6282; margin-top: 10px;">Elapsed Time</p>
+                </div>
+                <p style="color: #4A6282; margin-bottom: 10px;"><strong>Activity:</strong> <span id="activeActivityType"></span></p>
+                <p style="color: #4A6282; margin-bottom: 20px;"><strong>Mentee:</strong> <span id="activeMenteeName">N/A</span></p>
+                <button onclick="completeActivity()">Complete Activity</button>
+            </div>
+            <div id="startActivityForm" class="card">
+                <h3 style="color: #0A1F44; margin-bottom: 20px;">Start New Activity</h3>
+                <div id="startActivityError" class="error hidden"></div>
+                <form id="activityForm">
+                    <div class="form-group">
+                        <label for="activityType">Activity Type *</label>
+                        <select id="activityType" required>
+                            <option value="">Select Activity Type</option>
+                            <option value="Experiences (meals)">Experiences (meals)</option>
+                            <option value="Outing">Outing</option>
+                            <option value="1 on 1 Meeting">1 on 1 Meeting</option>
+                            <option value="Coach's Meeting">Coach's Meeting</option>
+                            <option value="Parent Contact (email, text, phone call)">Parent Contact (email, text, phone call)</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="menteeGroup">
+                        <label for="menteeCheckboxList">Select Mentee(s) *</label>
+                        <div id="menteeCheckboxList" style="max-height: 300px; overflow-y: auto; border: 1.5px solid #D1D9E6; border-radius: 8px; padding: 12px; background: #FFFFFF;">
+                            <p style="color: #4A6282; text-align: center;">Loading mentees...</p>
+                        </div>
+                    </div>
+                    <button type="submit">Start Activity</button>
+                </form>
+            </div>
+            <div id="completeActivityForm" class="card hidden">
+                <h3 style="color: #0A1F44; margin-bottom: 20px;">Complete Activity</h3>
+                <div id="completeActivityError" class="error hidden"></div>
+                <div id="completeActivitySuccess" class="success hidden"></div>
+                <form id="completeForm">
+                    <div class="form-group">
+                        <label for="workSummary">Work Summary *</label>
+                        <textarea id="workSummary" required placeholder="Describe what happened during this activity..."></textarea>
+                    </div>
+                    <button type="submit">Submit Time Entry</button>
+                    <button type="button" class="btn-secondary" onclick="cancelComplete()">Cancel</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3 style="color: #0A1F44; margin-bottom: 20px;">Recent Time Entries</h3>
+                <div id="recentEntries"><p class="loading">Loading entries...</p></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const CONFIG = {
+            baseUrl: '/api',
+            tables: { 
+                mentors: '678e67f2ef2cf2cf067d6156', 
+                mentees: '678e5cc03d89ef45d22d8062', 
+                payPeriods: '68011da22cb09e60b12e5700', 
+                timeSheets: '67f01cbc486d093d4d280827',
+                timeSubmissionPayroll: '68091a1fe2f6153ceca41fe6'
+            }
+        };
+        
+        let currentUser = null, currentPayPeriod = null, activeActivity = null, timerInterval = null, assignedMentees = [];
+        
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${CONFIG.baseUrl}${endpoint}`;
+            
+            try {
+                console.log('API Request:', options.method || 'GET', url);
+                const response = await fetch(url, {
+                    method: options.method || 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: options.body || '{}'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                return response.json();
+            } catch (error) {
+                console.error('API Request Failed:', error);
+                throw error;
+            }
+        }
+        
+        async function loadMentorsForLogin() {
+            try {
+                console.log('Loading mentors...');
+                const response = await apiRequest(`/applications/${CONFIG.tables.mentors}/records/list/`, {
+                    method: 'POST',
+                    body: '{}'
+                });
+                
+                console.log('Mentors response:', response);
+                const select = document.getElementById('mentorNameSelect');
+                select.innerHTML = '<option value="">Select Your Name</option>';
+                
+                if (response.items && response.items.length > 0) {
+                    response.items.forEach(mentor => {
+                        const option = document.createElement('option');
+                        option.value = mentor.id;
+                        option.textContent = mentor.title || 'Unknown';
+                        select.appendChild(option);
+                    });
+                    console.log(`Loaded ${response.items.length} mentors`);
+                } else {
+                    select.innerHTML = '<option value="">No mentors found</option>';
+                }
+            } catch (error) {
+                console.error('Error loading mentors:', error);
+                document.getElementById('loginError').textContent = `Unable to load mentors: ${error.message}`;
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const mentorId = document.getElementById('mentorNameSelect').value;
+            const errorDiv = document.getElementById('loginError');
+            try {
+                errorDiv.classList.add('hidden');
+                if (!mentorId) throw new Error('Please select your name');
+                const select = document.getElementById('mentorNameSelect');
+                const option = select.options[select.selectedIndex];
+                currentUser = { id: mentorId, name: option.textContent };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                await initializeApp();
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        });
+        
+        async function initializeApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appScreen').classList.remove('hidden');
+            document.getElementById('mentorName').textContent = currentUser.name;
+            
+            // Load assigned mentees
+            await loadAssignedMentees();
+            
+            // Load current pay period
+            await loadCurrentPayPeriod();
+            
+            // Check if we need to submit payroll for a just-closed pay period
+            await checkAndSubmitPayroll();
+            
+            // Load recent entries and calculate hours
+            await loadRecentEntries();
+            await calculateTotalHours();
+            
+            // Check for active activity
+            checkForActiveActivity();
+        }
+        
+        // ============================================
+        // PAYROLL SUBMISSION FUNCTIONS (with logging)
+        // ============================================
+        
+        async function checkAndSubmitPayroll() {
+            console.log('🔄 [PAYROLL] Starting payroll submission check...');
+            
+            try {
+                // Step 1: Get yesterday's date
+                const today = new Date();
+                const yesterday = new Date(today);
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toISOString().split('T')[0];
+                
+                console.log(`📅 [PAYROLL] Today: ${today.toISOString().split('T')[0]}`);
+                console.log(`📅 [PAYROLL] Yesterday: ${yesterdayStr}`);
+                
+                // Step 2: Find pay period that ended yesterday
+                console.log('🔍 [PAYROLL] Searching for pay period that ended yesterday...');
+                
+                const payPeriodsResponse = await apiRequest(`/applications/${CONFIG.tables.payPeriods}/records/list/`, {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                
+                console.log(`📋 [PAYROLL] Found ${payPeriodsResponse.items?.length || 0} pay periods`);
+                
+                let closedPayPeriod = null;
+                
+                for (const period of payPeriodsResponse.items || []) {
+                    const endDateObj = period.s84ec2fd02;
+                    if (endDateObj && endDateObj.date) {
+                        const endDateStr = endDateObj.date.split('T')[0];
+                        console.log(`   📆 [PAYROLL] Period "${period.title}" ends: ${endDateStr}`);
+                        
+                        if (endDateStr === yesterdayStr) {
+                            closedPayPeriod = period;
+                            console.log(`   ✅ [PAYROLL] MATCH! Pay period "${period.title}" ended yesterday`);
+                            break;
+                        }
+                    }
+                }
+                
+                if (!closedPayPeriod) {
+                    console.log('ℹ️ [PAYROLL] No pay period ended yesterday. Skipping payroll submission.');
+                    return;
+                }
+                
+                // Step 3: Get the Pay Period Report Month (title field)
+                const payPeriodReportMonth = closedPayPeriod.title;
+                console.log(`📝 [PAYROLL] Pay Period Report Month: "${payPeriodReportMonth}"`);
+                
+                // Step 4: Get date range for the closed pay period
+                const periodStartDate = closedPayPeriod.s55628060f?.date?.split('T')[0];
+                const periodEndDate = closedPayPeriod.s84ec2fd02?.date?.split('T')[0];
+                
+                console.log(`📅 [PAYROLL] Period date range: ${periodStartDate} to ${periodEndDate}`);
+                
+                // Step 5: Get ALL time sheets for this pay period
+                console.log('📊 [PAYROLL] Fetching all time sheets for this pay period...');
+                
+                const timeSheetsResponse = await apiRequest(`/applications/${CONFIG.tables.timeSheets}/records/list/`, {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                
+                console.log(`📋 [PAYROLL] Found ${timeSheetsResponse.items?.length || 0} total time sheet records`);
+                
+                // Step 6: Filter by date range and group by team member
+                const mentorHours = {};
+                
+                for (const entry of timeSheetsResponse.items || []) {
+                    const entryDateObj = entry.s5f132db73;
+                    if (!entryDateObj || !entryDateObj.date) continue;
+                    
+                    const entryDate = entryDateObj.date.split('T')[0];
+                    
+                    // Check if entry falls within pay period
+                    if (entryDate >= periodStartDate && entryDate <= periodEndDate) {
+                        const teamMemberId = entry.s4c46267a7?.[0];
+                        const teamMemberName = entry.title;
+                        const hours = parseFloat(entry.s84feaddce || 0);
+                        
+                        if (teamMemberId) {
+                            if (!mentorHours[teamMemberId]) {
+                                mentorHours[teamMemberId] = {
+                                    name: teamMemberName,
+                                    totalHours: 0
+                                };
+                            }
+                            mentorHours[teamMemberId].totalHours += hours;
+                            
+                            console.log(`   ➕ [PAYROLL] ${teamMemberName}: +${hours.toFixed(2)} hours (Entry date: ${entryDate})`);
+                        }
+                    }
+                }
+                
+                // Step 7: Log summary
+                const mentorsWithHours = Object.keys(mentorHours).filter(id => mentorHours[id].totalHours > 0);
+                console.log(`\n📊 [PAYROLL] SUMMARY: ${mentorsWithHours.length} mentors with hours > 0`);
+                
+                for (const mentorId of mentorsWithHours) {
+                    const mentor = mentorHours[mentorId];
+                    console.log(`   👤 [PAYROLL] ${mentor.name}: ${mentor.totalHours.toFixed(2)} total hours`);
+                }
+                
+                if (mentorsWithHours.length === 0) {
+                    console.log('ℹ️ [PAYROLL] No mentors with hours to submit. Skipping.');
+                    return;
+                }
+                
+                // Step 8: Submit to Time Submission to Payroll table
+                console.log('\n🚀 [PAYROLL] Submitting to Time Submission to Payroll table...');
+                
+                let successCount = 0;
+                let errorCount = 0;
+                
+                for (const mentorId of mentorsWithHours) {
+                    const mentor = mentorHours[mentorId];
+                    
+                    const payrollRecord = {
+                        s6eb580a3b: [mentorId],                    // Team Member (linked field)
+                        se72ea8133: mentor.totalHours,              // Hours This Pay Period
+                        s2b9cf4cb5: payPeriodReportMonth            // Pay Period (text field)
+                    };
+                    
+                    console.log(`   📤 [PAYROLL] Submitting: ${mentor.name} - ${mentor.totalHours.toFixed(2)} hours - ${payPeriodReportMonth}`);
+                    console.log(`   📦 [PAYROLL] Record data:`, JSON.stringify(payrollRecord));
+                    
+                    try {
+                        const submitResponse = await apiRequest(`/applications/${CONFIG.tables.timeSubmissionPayroll}/records/`, {
+                            method: 'POST',
+                            body: JSON.stringify(payrollRecord)
+                        });
+                        
+                        console.log(`   ✅ [PAYROLL] SUCCESS: ${mentor.name} submitted. Record ID: ${submitResponse.id}`);
+                        successCount++;
+                    } catch (error) {
+                        console.error(`   ❌ [PAYROLL] ERROR submitting ${mentor.name}:`, error);
+                        errorCount++;
+                    }
+                }
+                
+                // Step 9: Final summary
+                console.log(`\n🏁 [PAYROLL] COMPLETE: ${successCount} submitted, ${errorCount} errors`);
+                
+            } catch (error) {
+                console.error('❌ [PAYROLL] Fatal error in payroll submission:', error);
+            }
+        }
+        
+        // Test function to simulate pay period end (for testing only)
+        async function testPayrollSubmission(testDate) {
+            console.log('🧪 [TEST] Starting SIMULATED payroll submission test...');
+            console.log(`🧪 [TEST] Simulating that today is: ${testDate}`);
+            
+            try {
+                // Calculate "yesterday" based on test date
+                const simulatedToday = new Date(testDate);
+                const simulatedYesterday = new Date(simulatedToday);
+                simulatedYesterday.setDate(simulatedYesterday.getDate() - 1);
+                const yesterdayStr = simulatedYesterday.toISOString().split('T')[0];
+                
+                console.log(`📅 [TEST] Simulated today: ${testDate}`);
+                console.log(`📅 [TEST] Simulated yesterday: ${yesterdayStr}`);
+                
+                // Find pay period that ended on simulated yesterday
+                console.log('🔍 [TEST] Searching for pay period that ended on simulated yesterday...');
+                
+                const payPeriodsResponse = await apiRequest(`/applications/${CONFIG.tables.payPeriods}/records/list/`, {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                
+                console.log(`📋 [TEST] Found ${payPeriodsResponse.items?.length || 0} pay periods`);
+                
+                let closedPayPeriod = null;
+                
+                for (const period of payPeriodsResponse.items || []) {
+                    const endDateObj = period.s84ec2fd02;
+                    if (endDateObj && endDateObj.date) {
+                        const endDateStr = endDateObj.date.split('T')[0];
+                        console.log(`   📆 [TEST] Period "${period.title}" ends: ${endDateStr}`);
+                        
+                        if (endDateStr === yesterdayStr) {
+                            closedPayPeriod = period;
+                            console.log(`   ✅ [TEST] MATCH! Pay period "${period.title}" ended on simulated yesterday`);
+                            break;
+                        }
+                    }
+                }
+                
+                if (!closedPayPeriod) {
+                    console.log('⚠️ [TEST] No pay period found ending on simulated yesterday.');
+                    console.log('💡 [TEST] To test, use a date that is ONE DAY AFTER a pay period end date.');
+                    console.log('💡 [TEST] Example: If pay period ends 2025-11-23, run: testPayrollSubmission("2025-11-24")');
+                    return;
+                }
+                
+                // Get the Pay Period Report Month
+                const payPeriodReportMonth = closedPayPeriod.title;
+                console.log(`📝 [TEST] Pay Period Report Month: "${payPeriodReportMonth}"`);
+                
+                // Get date range
+                const periodStartDate = closedPayPeriod.s55628060f?.date?.split('T')[0];
+                const periodEndDate = closedPayPeriod.s84ec2fd02?.date?.split('T')[0];
+                
+                console.log(`📅 [TEST] Period date range: ${periodStartDate} to ${periodEndDate}`);
+                
+                // Get ALL time sheets
+                console.log('📊 [TEST] Fetching all time sheets...');
+                
+                const timeSheetsResponse = await apiRequest(`/applications/${CONFIG.tables.timeSheets}/records/list/`, {
+                    method: 'POST',
+                    body: JSON.stringify({})
+                });
+                
+                console.log(`📋 [TEST] Found ${timeSheetsResponse.items?.length || 0} total time sheet records`);
+                
+                // Filter and group by team member
+                const mentorHours = {};
+                
+                for (const entry of timeSheetsResponse.items || []) {
+                    const entryDateObj = entry.s5f132db73;
+                    if (!entryDateObj || !entryDateObj.date) continue;
+                    
+                    const entryDate = entryDateObj.date.split('T')[0];
+                    
+                    if (entryDate >= periodStartDate && entryDate <= periodEndDate) {
+                        const teamMemberId = entry.s4c46267a7?.[0];
+                        const teamMemberName = entry.title;
+                        const hours = parseFloat(entry.s84feaddce || 0);
+                        
+                        if (teamMemberId) {
+                            if (!mentorHours[teamMemberId]) {
+                                mentorHours[teamMemberId] = {
+                                    name: teamMemberName,
+                                    totalHours: 0
+                                };
+                            }
+                            mentorHours[teamMemberId].totalHours += hours;
+                            
+                            console.log(`   ➕ [TEST] ${teamMemberName}: +${hours.toFixed(2)} hours (Entry date: ${entryDate})`);
+                        }
+                    }
+                }
+                
+                // Summary
+                const mentorsWithHours = Object.keys(mentorHours).filter(id => mentorHours[id].totalHours > 0);
+                console.log(`\n📊 [TEST] SUMMARY: ${mentorsWithHours.length} mentors with hours > 0`);
+                
+                for (const mentorId of mentorsWithHours) {
+                    const mentor = mentorHours[mentorId];
+                    console.log(`   👤 [TEST] ${mentor.name}: ${mentor.totalHours.toFixed(2)} total hours`);
+                }
+                
+                if (mentorsWithHours.length === 0) {
+                    console.log('ℹ️ [TEST] No mentors with hours in this pay period.');
+                    return;
+                }
+                
+                // Submit to payroll
+                console.log('\n🚀 [TEST] Submitting to Time Submission to Payroll table...');
+                
+                let successCount = 0;
+                let errorCount = 0;
+                
+                for (const mentorId of mentorsWithHours) {
+                    const mentor = mentorHours[mentorId];
+                    
+                    const payrollRecord = {
+                        s6eb580a3b: [mentorId],
+                        se72ea8133: mentor.totalHours,
+                        s2b9cf4cb5: payPeriodReportMonth
+                    };
+                    
+                    console.log(`   📤 [TEST] Submitting: ${mentor.name} - ${mentor.totalHours.toFixed(2)} hours - ${payPeriodReportMonth}`);
+                    console.log(`   📦 [TEST] Record data:`, JSON.stringify(payrollRecord));
+                    
+                    try {
+                        const submitResponse = await apiRequest(`/applications/${CONFIG.tables.timeSubmissionPayroll}/records/`, {
+                            method: 'POST',
+                            body: JSON.stringify(payrollRecord)
+                        });
+                        
+                        console.log(`   ✅ [TEST] SUCCESS: ${mentor.name} submitted. Record ID: ${submitResponse.id}`);
+                        successCount++;
+                    } catch (error) {
+                        console.error(`   ❌ [TEST] ERROR submitting ${mentor.name}:`, error);
+                        errorCount++;
+                    }
+                }
+                
+                console.log(`\n🏁 [TEST] COMPLETE: ${successCount} submitted, ${errorCount} errors`);
+                console.log('🧪 [TEST] Check SmartSuite Time Submission to Payroll table for new records!');
+                
+            } catch (error) {
+                console.error('❌ [TEST] Fatal error:', error);
+            }
+        }
+        
+        async function loadCurrentPayPeriod() {
+    try {
+        console.log('Loading current pay period...');
+        const response = await apiRequest(`/applications/${CONFIG.tables.payPeriods}/records/list/`, {
+            method: 'POST',
+            body: JSON.stringify({fields: []})
+        });
+        
+        console.log('Pay period response:', response);
+        
+        if (response.items && response.items.length > 0) {
+            let currentPeriodRecord = null;
+            
+            for (const record of response.items) {
+                const payPeriodStatus = record.sff3241777;
+                
+                console.log(`Checking record "${record.title}":`, payPeriodStatus);
+                
+                if (payPeriodStatus && 
+                    typeof payPeriodStatus === 'object' && 
+                    payPeriodStatus.value &&
+                    payPeriodStatus.value.toLowerCase() === 'complete') {
+                    currentPeriodRecord = record;
+                    console.log('✅ Found current pay period:', record.title);
+                    break;
+                }
+            }
+            
+            if (currentPeriodRecord) {
+                const startDateObj = currentPeriodRecord.s55628060f;
+                const endDateObj = currentPeriodRecord.s84ec2fd02;
+                
+                const startDate = startDateObj && startDateObj.date ? startDateObj.date : null;
+                const endDate = endDateObj && endDateObj.date ? endDateObj.date : null;
+                
+                console.log('Extracted dates:', { startDate, endDate });
+                
+                currentPayPeriod = {
+                    id: currentPeriodRecord.id,
+                    name: currentPeriodRecord.title || 'Current Period',
+                    startDate: startDate,
+                    endDate: endDate
+                };
+                
+                console.log('Current pay period set:', currentPayPeriod);
+                
+                if (startDate && endDate) {
+                    // FIX: Parse dates as UTC to avoid timezone shift
+                    // Extract YYYY-MM-DD and parse components directly
+                    const startParts = startDate.split('T')[0].split('-');
+                    const endParts = endDate.split('T')[0].split('-');
+                    
+                    // Create dates using UTC constructor (year, monthIndex, day)
+                    const startDateUTC = new Date(Date.UTC(parseInt(startParts[0]), parseInt(startParts[1]) - 1, parseInt(startParts[2])));
+                    const endDateUTC = new Date(Date.UTC(parseInt(endParts[0]), parseInt(endParts[1]) - 1, parseInt(endParts[2])));
+                    
+                    // Format using UTC methods to prevent timezone conversion
+                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    const startFormatted = `${months[startDateUTC.getUTCMonth()]} ${startDateUTC.getUTCDate()}`;
+                    const endFormatted = `${months[endDateUTC.getUTCMonth()]} ${endDateUTC.getUTCDate()}`;
+                    
+                    console.log('📅 [PAY PERIOD] Raw start date:', startDate);
+                    console.log('📅 [PAY PERIOD] Raw end date:', endDate);
+                    console.log('📅 [PAY PERIOD] Formatted display:', `${startFormatted} - ${endFormatted}`);
+                    
+                    document.getElementById('payPeriodInfo').textContent = `Pay Period: ${startFormatted} - ${endFormatted}`;
+                } else {
+                    document.getElementById('payPeriodInfo').textContent = `Pay Period: ${currentPayPeriod.name}`;
+                }
+            } else {
+                console.warn('⚠️ No current pay period found');
+                document.getElementById('payPeriodInfo').textContent = 'No active pay period';
+            }
+        } else {
+            console.warn('⚠️ No pay period records found');
+            document.getElementById('payPeriodInfo').textContent = 'No pay periods in table';
+        }
+    } catch (error) {
+        console.error('❌ Error loading pay period:', error);
+        document.getElementById('payPeriodInfo').textContent = 'Error loading pay period';
+    }
+}
+        
+        async function calculateTotalHours() {
+            try {
+                if (!currentPayPeriod) {
+                    console.log('No pay period loaded yet');
+                    return;
+                }
+                
+                console.log('Calculating total hours for pay period:', currentPayPeriod.id);
+                
+                // Fetch all time entries for this mentor in current pay period
+                const response = await apiRequest(`/applications/${CONFIG.tables.timeSheets}/records/list/`, {
+    		method: 'POST',
+    		body: JSON.stringify({
+        	filter: {
+    		operator: 'and',
+    		fields: [
+        {
+            field: 'title',
+            comparison: 'is',
+            value: currentUser.name
+        }
+    ]
+}
+    })
+});
+                
+                console.log('Time sheets response:', response);
+                
+                let totalHours = 0;
+                if (response.items && response.items.length > 0) {
+                    response.items.forEach(entry => {
+                        // Hours field ID might need to be determined
+                        const hours = entry.s84feaddce || 0; // Hours field
+                        totalHours += parseFloat(hours);
+                    });
+                }
+                
+                console.log('Total hours calculated:', totalHours);
+                document.getElementById('totalHours').textContent = totalHours.toFixed(2);
+                
+            } catch (error) {
+                console.error('Error calculating total hours:', error);
+                document.getElementById('totalHours').textContent = '0.00';
+            }
+        }
+        
+        async function loadRecentEntries() {
+            try {
+                console.log('Loading recent time entries...');
+                
+                if (!currentPayPeriod) {
+                    document.getElementById('recentEntries').innerHTML = '<p style="color: #999;">No pay period loaded</p>';
+                    return;
+                }
+                
+                const response = await apiRequest(`/applications/${CONFIG.tables.timeSheets}/records/list/`, {
+    		method: 'POST',
+    		body: JSON.stringify({
+    filter: {
+        operator: 'and',
+        fields: [
+            {
+                field: 'title',
+                comparison: 'is',
+                value: currentUser.name
+            }
+        ]
+    },
+    sort: [
+        {
+            field: 'autonumber',
+            direction: 'desc'
+        }
+    ],
+    limit: 5,
+    fields: ['title', 's5f132db73', 's84feaddce', 'description', 's7bf69ce69', 's36155f5e0', 'autonumber']
+})
+});
+                
+                console.log('Recent entries response:', response);
+                console.log('First 3 entries with dates:');
+response.items.slice(0, 3).forEach((entry, index) => {
+    console.log(`Entry ${index + 1}:`);
+    console.log('  Summary:', entry.description);
+    console.log('  Activity Date:', entry.s5f132db73);
+    console.log('  Time Out:', entry.s36155f5e0);
+    console.log('  Last Updated:', entry.last_updated);
+});
+                const entriesDiv = document.getElementById('recentEntries');
+                
+                if (!response.items || response.items.length === 0) {
+                    entriesDiv.innerHTML = '<p style="color: #999;">No time entries yet for this pay period</p>';
+                    return;
+                }
+                
+                entriesDiv.innerHTML = response.items.slice(0, 5).map(entry => {
+    const date = new Date(entry.s5f132db73.date).toLocaleDateString();
+    const activityType = entry.title || 'Unknown';
+    const hours = parseFloat(entry.s84feaddce || 0).toFixed(2);
+    const summary = entry.description || 'No summary';
+    
+    // Mentee Name - SmartSuite returns array of IDs
+    let menteeName = 'N/A';
+    if (entry.s7bf69ce69 && entry.s7bf69ce69.length > 0) {
+        const menteeCount = entry.s7bf69ce69.length;
+        menteeName = menteeCount === 1 ? 'Mentee Assigned' : `${menteeCount} Mentees`;
+        console.log('📝 [ENTRIES] Mentees:', entry.s7bf69ce69, '→', menteeName);
+    }
+
+    return `
+        <div class="time-entry">
+            <h4>${activityType}</h4>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Mentee:</strong> ${menteeName}</p>
+            <p><strong>Hours:</strong> ${hours}</p>
+            <p><strong>Summary:</strong> ${summary}</p>
+        </div>
+    `;
+}).join('');
+                
+            } catch (error) {
+                console.error('Error loading recent entries:', error);
+                document.getElementById('recentEntries').innerHTML = '<p style="color: #ff6666;">Error loading entries</p>';
+            }
+        }
+        
+        async function loadAssignedMentees() {
+            try {
+                console.log('🔄 [MENTEE] Loading mentees for mentor:', currentUser.id);
+                const response = await apiRequest(`/applications/${CONFIG.tables.mentees}/records/list/`, {
+                    method: 'POST',
+                    body: '{}'
+                });
+                
+                console.log('📋 [MENTEE] Total mentees in table:', response.items?.length || 0);
+                
+                const allMentees = response.items || [];
+                
+                console.log('🔍 [DEBUG] First mentee raw data:', JSON.stringify(allMentees[0], null, 2));
+                
+                // Step 1: Filter for ACTIVE mentees only
+                // Field ID sae3ca4b13 = "Enrolled Status"
+                // IMPORTANT: SmartSuite stores "Active" as internal code "s51ph"
+                const activeMentees = allMentees.filter(mentee => {
+                    const enrollmentStatus = mentee.sae3ca4b13;
+                    
+                    console.log(`🔍 [DEBUG] ${mentee.title} - Raw enrollment field:`, enrollmentStatus);
+                    
+                    // Handle both string and object formats
+                    let statusValue = null;
+                    if (typeof enrollmentStatus === 'string') {
+                        statusValue = enrollmentStatus.trim();
+                    } else if (enrollmentStatus && typeof enrollmentStatus === 'object') {
+                        if (enrollmentStatus.value) {
+                            statusValue = enrollmentStatus.value;
+                            if (typeof statusValue === 'string') {
+                                statusValue = statusValue.trim();
+                            }
+                        }
+                    }
+                    
+                    // Debug: Show hex codes
+                    if (statusValue) {
+                        const hexCodes = Array.from(statusValue).map(c => c.charCodeAt(0).toString(16)).join(' ');
+                        console.log(`   🔍 HEX: ${hexCodes}`);
+                    }
+                    
+                    // Check for internal code "s51ph" which represents "Active"
+                    const isActive = (statusValue === 's51ph' || statusValue === 'Active');
+                    console.log(`   👤 [MENTEE] ${mentee.title}: Status = "${statusValue}", Active = ${isActive}`);
+                    
+                    return isActive;
+                });
+                
+                console.log(`✅ [MENTEE] Active mentees: ${activeMentees.length}`);
+                
+                // Step 2: Split into assigned vs. other
+                // Field ID s5ed991a1d = "Assigned Mentee(s)"
+                assignedMentees = activeMentees.filter(mentee => {
+                    const assignedMentorField = mentee.s5ed991a1d;
+                    
+                    if (Array.isArray(assignedMentorField)) {
+                        return assignedMentorField.includes(currentUser.id);
+                    }
+                    return assignedMentorField === currentUser.id;
+                });
+                
+                const assignedMenteeIds = assignedMentees.map(m => m.id);
+                const otherMentees = activeMentees.filter(mentee => !assignedMenteeIds.includes(mentee.id));
+                
+                console.log(`📊 [MENTEE] Assigned: ${assignedMentees.length}, Other: ${otherMentees.length}`);
+                
+                // Step 3: Sort alphabetically by first name
+                const sortByFirstName = (a, b) => {
+                    const nameA = (a.title || '').split(' ')[0].toLowerCase();
+                    const nameB = (b.title || '').split(' ')[0].toLowerCase();
+                    return nameA.localeCompare(nameB);
+                };
+                
+                assignedMentees.sort(sortByFirstName);
+                otherMentees.sort(sortByFirstName);
+                
+                // Step 4: Build checkbox list HTML
+                const container = document.getElementById('menteeCheckboxList');
+                let html = '';
+                
+                if (assignedMentees.length > 0) {
+                    html += '<div style="margin-bottom: 16px;">';
+                    html += '<div style="font-weight: 600; color: #0A1F44; font-size: 13px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #D1D9E6;">── ASSIGNED MENTEES ──</div>';
+                    
+                    assignedMentees.forEach(mentee => {
+                        html += `
+                            <label style="display: flex; align-items: center; padding: 6px 4px; cursor: pointer; transition: background 0.2s;" 
+                                   onmouseover="this.style.background='#F8FAFC'" 
+                                   onmouseout="this.style.background='transparent'">
+                                <input type="checkbox" 
+                                       class="mentee-checkbox" 
+                                       value="${mentee.id}" 
+                                       data-name="${mentee.title || 'Unknown'}"
+                                       style="margin-right: 8px; width: 16px; height: 16px; cursor: pointer;">
+                                <span style="color: #0A1F44; font-size: 14px;">${mentee.title || 'Unknown Mentee'}</span>
+                            </label>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                
+                if (otherMentees.length > 0) {
+                    html += '<div>';
+                    html += '<div style="font-weight: 600; color: #0A1F44; font-size: 13px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 2px solid #D1D9E6;">── OTHER ACTIVE MENTEES ──</div>';
+                    
+                    otherMentees.forEach(mentee => {
+                        html += `
+                            <label style="display: flex; align-items: center; padding: 6px 4px; cursor: pointer; transition: background 0.2s;" 
+                                   onmouseover="this.style.background='#F8FAFC'" 
+                                   onmouseout="this.style.background='transparent'">
+                                <input type="checkbox" 
+                                       class="mentee-checkbox" 
+                                       value="${mentee.id}" 
+                                       data-name="${mentee.title || 'Unknown'}"
+                                       style="margin-right: 8px; width: 16px; height: 16px; cursor: pointer;">
+                                <span style="color: #0A1F44; font-size: 14px;">${mentee.title || 'Unknown Mentee'}</span>
+                            </label>
+                        `;
+                    });
+                    html += '</div>';
+                }
+                
+                if (assignedMentees.length === 0 && otherMentees.length === 0) {
+                    html = '<p style="color: #4A6282; text-align: center; padding: 12px;">No active mentees available</p>';
+                }
+                
+                container.innerHTML = html;
+                console.log('✅ [MENTEE] Checkbox list rendered');
+                
+            } catch (error) {
+                console.error('❌ [MENTEE] Error loading mentees:', error);
+                const container = document.getElementById('menteeCheckboxList');
+                container.innerHTML = '<p style="color: #B91C1C; text-align: center; padding: 12px;">Error loading mentees</p>';
+            }
+        }
+        
+        // Activity Type Change - Show/Hide Mentee Dropdown
+        document.getElementById('activityType').addEventListener('change', (e) => {
+            const menteeGroup = document.getElementById('menteeGroup');
+            const menteeSelect = document.getElementById('menteeSelect');
+            const activityType = e.target.value;
+            
+            console.log('Activity type changed to:', activityType);
+            
+            // Show mentee dropdown only for these activity types
+            if (activityType === 'Experiences (meals)' || activityType === 'Outing') {
+                console.log('Showing mentee dropdown');
+                menteeGroup.classList.remove('hidden');
+                menteeSelect.required = true;
+            } else {
+                console.log('Hiding mentee dropdown');
+                menteeGroup.classList.add('hidden');
+                menteeSelect.required = false;
+                menteeSelect.value = ''; // Clear selection
+            }
+        });
+        
+        document.getElementById('activityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorDiv = document.getElementById('startActivityError');
+            try {
+                errorDiv.classList.add('hidden');
+                const activityType = document.getElementById('activityType').value;
+                
+                // Collect all checked mentees
+                const checkedBoxes = document.querySelectorAll('.mentee-checkbox:checked');
+                const selectedMenteeIds = Array.from(checkedBoxes).map(cb => cb.value);
+                const selectedMenteeNames = Array.from(checkedBoxes).map(cb => cb.getAttribute('data-name'));
+                
+                console.log('🔄 [ACTIVITY] Selected mentees:', selectedMenteeIds, selectedMenteeNames);
+                
+                // Validate mentee selection for activities that require it
+                if ((activityType === 'Experiences (meals)' || activityType === 'Outing') && selectedMenteeIds.length === 0) {
+                    throw new Error('Please select at least one mentee for this activity type');
+                }
+                
+                activeActivity = {
+                    activityType,
+                    menteeIds: selectedMenteeIds, // Array of IDs
+                    menteeNames: selectedMenteeNames, // Array of names
+                    menteeName: selectedMenteeNames.length > 0 ? selectedMenteeNames.join(', ') : 'N/A', // Comma-separated for display
+                    startTime: new Date().toISOString()
+                };
+                
+                localStorage.setItem('activeActivity', JSON.stringify(activeActivity));
+                
+                console.log('✅ [ACTIVITY] Activity started:', activeActivity);
+                
+                // Show active timer
+                document.getElementById('startActivityForm').classList.add('hidden');
+                document.getElementById('activeTimer').classList.remove('hidden');
+                document.getElementById('activeActivityType').textContent = activityType;
+                document.getElementById('activeMenteeName').textContent = activeActivity.menteeName;
+                
+                // Start timer
+                startTimer();
+                
+            } catch (error) {
+                console.error('❌ [ACTIVITY] Error starting activity:', error);
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        });
+        
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(updateTimerDisplay, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            if (!activeActivity) return;
+            const start = new Date(activeActivity.startTime);
+            const elapsed = Math.floor((new Date() - start) / 1000);
+            const h = Math.floor(elapsed / 3600), m = Math.floor((elapsed % 3600) / 60), s = elapsed % 60;
+            document.getElementById('elapsedTime').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+        
+        function completeActivity() {
+            // Stop the timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            console.log('Timer stopped. Activity completion form shown.');
+            
+            // Hide timer, show completion form
+            document.getElementById('activeTimer').classList.add('hidden');
+            document.getElementById('completeActivityForm').classList.remove('hidden');
+        }
+        
+        function cancelComplete() {
+            console.log('Cancel clicked - restarting timer');
+            
+            // Hide completion form, show timer
+            document.getElementById('completeActivityForm').classList.add('hidden');
+            document.getElementById('activeTimer').classList.remove('hidden');
+            
+            // Restart the timer
+            if (activeActivity) {
+                startTimer();
+            }
+        }
+        
+        // CRITICAL: Handle Complete Form Submission
+        document.getElementById('completeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorDiv = document.getElementById('completeActivityError');
+            const successDiv = document.getElementById('completeActivitySuccess');
+            
+            try {
+                errorDiv.classList.add('hidden');
+                successDiv.classList.add('hidden');
+                
+                if (!activeActivity) {
+                    throw new Error('No active activity found');
+                }
+                
+                // Calculate hours
+                const startTime = new Date(activeActivity.startTime);
+                const endTime = new Date();
+                const hours = (endTime - startTime) / (1000 * 60 * 60); // Convert ms to hours
+                
+                const workSummary = document.getElementById('workSummary').value.trim();
+                
+                if (!workSummary) {
+                    throw new Error('Please enter a work summary');
+                }
+                
+                console.log('Submitting time entry:', {
+                    mentor: currentUser.name,
+                    activity: activeActivity.activityType,
+                    hours: hours.toFixed(2),
+                    summary: workSummary
+                });
+                
+                // Submit to SmartSuite Time Sheet table
+                // Create local date/time strings (works for any timezone)
+		const startTimeLocal = new Date(activeActivity.startTime);
+		const endTimeLocal = endTime;
+		const today = new Date();
+
+		// Format time as HH:MM:SS in local timezone
+		const timeInString = startTimeLocal.toTimeString().substring(0, 8);
+		const timeOutString = endTimeLocal.toTimeString().substring(0, 8);
+
+		// Format date as YYYY-MM-DD in local timezone (no time component)
+		// Format date as YYYY-MM-DD in local timezone
+		const year = today.getFullYear();
+		const month = String(today.getMonth() + 1).padStart(2, '0');
+		const day = String(today.getDate()).padStart(2, '0');
+		const activityDate = `${year}-${month}-${day}T12:00:00Z`;
+                
+                const timeSheetData = {
+    			title: currentUser.name, // Team member name
+    			s4c46267a7: [currentUser.id], // Team Member link
+    			s5f132db73: { // Activity Date
+        		date: activityDate,
+        		include_time: false
+    			},
+    			description: workSummary, // Work Summary (NOT s06e27b812!)
+    			s636b30163: activeActivity.activityType, // Type of Activity
+    			s763263c33: [currentPayPeriod.id], // Pay Period link (must be array)
+    			s84feaddce: parseFloat(hours.toFixed(2)), // Hours
+    			s9972cb731: timeInString, // Time In
+    			s36155f5e0: timeOutString, // Time Out
+                    // Activity Type field - need to identify field ID
+                    // Mentee Name field - activeActivity.menteeId if applicable
+                };
+                
+                
+                // Add mentees if selected (multiple mentees as array)
+                if (activeActivity.menteeIds && activeActivity.menteeIds.length > 0) {
+                    timeSheetData.s7bf69ce69 = activeActivity.menteeIds; // Mentee Name link field (array)
+                    console.log('📝 [SUBMIT] Mentees:', activeActivity.menteeIds, '→', activeActivity.menteeName);
+                }
+                
+                console.log('📤 [SUBMIT] Submitting to SmartSuite:');
+		console.log('Full object:', JSON.stringify(timeSheetData, null, 2));
+                
+                const submitResponse = await apiRequest(`/applications/${CONFIG.tables.timeSheets}/records/`, {
+                    method: 'POST',
+                    body: JSON.stringify(timeSheetData)
+                });
+                
+                console.log('SmartSuite response:', submitResponse);
+                
+                successDiv.textContent = 'Time entry saved to SmartSuite!';
+                successDiv.classList.remove('hidden');
+                
+                // Clear the active activity
+                localStorage.removeItem('activeActivity');
+                activeActivity = null;
+                
+                // Stop the timer
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                
+                // Reset form and UI after short delay
+                setTimeout(() => {
+                    document.getElementById('completeActivityForm').classList.add('hidden');
+                    document.getElementById('startActivityForm').classList.remove('hidden');
+                    document.getElementById('completeForm').reset();
+                    successDiv.classList.add('hidden');
+                    
+                    // Reload entries and recalculate hours
+                    loadRecentEntries();
+                    calculateTotalHours();
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Error submitting time entry:', error);
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        });
+        
+        function checkForActiveActivity() {
+            const stored = localStorage.getItem('activeActivity');
+            if (stored) {
+                activeActivity = JSON.parse(stored);
+                document.getElementById('startActivityForm').classList.add('hidden');
+                document.getElementById('activeTimer').classList.remove('hidden');
+                document.getElementById('activeActivityType').textContent = activeActivity.activityType;
+                document.getElementById('activeMenteeName').textContent = activeActivity.menteeName;
+                startTimer();
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            document.getElementById('appScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            loadMentorsForLogin();
+        }
+        
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = JSON.parse(saved);
+                initializeApp();
+            } else {
+                loadMentorsForLogin();
+            }
+        });
+    </script>
+</body>
+</html>
+
